@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Adventure</title>
+  <style>
+    body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#eef2ff;display:grid;place-items:center;min-height:100vh}
+    .card{width:min(720px,92vw);background:#151b2f;border:1px solid #2d3a63;border-radius:14px;padding:18px}
+    h1{margin:0 0 10px}
+    p{margin:0 0 12px;color:#b9c5ee}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    input,button{padding:10px;border-radius:8px;border:1px solid #3a4a7d}
+    input{flex:1;min-width:160px;background:#0e1430;color:#fff}
+    button{background:#3b82f6;color:#fff;cursor:pointer}
+    .small{background:#f59e0b;color:#111827}
+    .out{margin-top:12px;padding:12px;border-radius:8px;background:#0e1430;min-height:52px;white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Text Adventure (Index Based)</h1>
+    <p>Enter index number to print that line from the story array.</p>
+    <div class="row">
+      <input id="idx" type="number" min="0" placeholder="Enter index (0..5)" />
+      <button id="show">Show Line</button>
+      <button id="list" class="small">Show All</button>
+    </div>
+    <div id="out" class="out">Output will appear here...</div>
+  </main>
+
+  <script>
+    const story = [
+      'You wake up in a silent forest.',
+      'A wooden sign points LEFT and RIGHT.',
+      'LEFT: You reach a river with a small boat.',
+      'RIGHT: You find a cave with glowing stones.',
+      'Inside the cave, you discover an old key.',
+      'You unlock a chest and find the hidden treasure. You win!'
+    ];
+
+    const out = document.getElementById('out');
+    const idx = document.getElementById('idx');
+
+    function showLine(i){
+      if(!Number.isInteger(i)||i<0||i>=story.length){
+        out.textContent = `Invalid index. Use 0 to ${story.length-1}`;
+        return;
+      }
+      out.textContent = `[${i}] ${story[i]}`;
+    }
+
+    document.getElementById('show').onclick = () => {
+      const i = Number(idx.value);
+      showLine(i);
+      if (Number.isInteger(i) && i >= 0 && i < story.length - 1) idx.value = i + 1;
+    };
+    document.getElementById('list').onclick = () => {
+      out.textContent = story.map((line,i)=>`${i}: ${line}`).join('\n');
+    };
+  </script>
+</body>
+</html>
